@@ -5,7 +5,11 @@ tweens. Every motion is a critically damped spring, so cards never
 overshoot, keep their velocity when the target changes mid-flight, and land
 exactly where the ghost showed.
 
-<img src="https://raw.githubusercontent.com/Yash-Nautiyal/kanban-flow/main/doc/screenshots/drag.png" width="300" alt="A card lifted over a kanban column, with its ghost and the other cards making room">
+**[Try the live demo](https://yash-nautiyal.github.io/kanban-flow/)**: long-press a card, then drag it. Works with touch and mouse.
+
+| Lift and reorder | Across columns | Grouped sections |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/Yash-Nautiyal/kanban-flow/main/doc/screenshots/drag.png" width="200" alt="A card lifted over a column, with its ghost and the other cards making room"> | <img src="https://raw.githubusercontent.com/Yash-Nautiyal/kanban-flow/main/doc/screenshots/cross_column.png" width="200" alt="A card dragged between two columns, the target column's count already including it"> | <img src="https://raw.githubusercontent.com/Yash-Nautiyal/kanban-flow/main/doc/screenshots/grouped.png" width="200" alt="A column split into Created by me and Assigned to me sections"> |
 
 ## Features
 

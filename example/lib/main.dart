@@ -7,7 +7,6 @@ import 'theme/app_theme.dart';
 
 void main() => runApp(const ExampleApp());
 
-// Visual constants copied from employeeOS KanbanDimensions.
 const double _kItemRadius = 12;
 const double _kColumnWidth = 300;
 const double _kColumnRadius = 16;
@@ -35,7 +34,6 @@ class Task {
   final String date;
   final List<Assignee> assignees;
 
-  /// Unfinished subtasks; the server refuses Archive while any remain.
   final int openSubtasks;
 }
 
@@ -78,7 +76,6 @@ class _BoardPageState extends State<BoardPage> {
     super.dispose();
   }
 
-  // Same board as the employeeOS demo account.
   static const _five = [
     Assignee('Ava Stone'),
     Assignee('Ben Ortiz'),
@@ -115,15 +112,10 @@ class _BoardPageState extends State<BoardPage> {
   List<Task> _list(Lane lane, Object group) =>
       group == 'Created by me' ? lane.createdByMe : lane.assignedToMe;
 
-  /// Optimistic move, then a fake server call. Like employeeOS, the server
-  /// refuses Archive while subtasks are open, and the board rolls back.
-  /// When on, every list stays sorted by priority: a dropped card shows its
-  /// ghost where the finger is, lands there, then glides to its sorted slot.
   bool _sortByPriority = false;
 
   static const _rank = {'High': 0, 'Medium': 1, 'Low': 2};
 
-  /// Stable priority sort (List.sort is not stable).
   void _sort(List<Task> list) {
     final order = {for (var i = 0; i < list.length; i++) list[i]: i};
     list.sort((a, b) {
@@ -165,8 +157,6 @@ class _BoardPageState extends State<BoardPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // Mirrors the employeeOS shell: SafeArea(top: false) > Scaffold with a
-    // 70px blurred AppBar, body padded by status bar + kToolbarHeight.
     final topInset = MediaQuery.of(context).padding.top;
     return SafeArea(
       top: false,
@@ -263,7 +253,6 @@ class _BoardPageState extends State<BoardPage> {
   }
 }
 
-/// Port of employeeOS KanbanHeader (menu actions are inert here).
 class _ColumnHeader extends StatelessWidget {
   const _ColumnHeader({required this.title, required this.count});
   final String title;
@@ -310,7 +299,6 @@ class _ColumnHeader extends StatelessWidget {
   }
 }
 
-/// Port of employeeOS KanbanTaskCard.
 class _TaskCard extends StatelessWidget {
   const _TaskCard({required this.task});
   final Task task;
@@ -432,7 +420,6 @@ class _TaskCard extends StatelessWidget {
   }
 }
 
-/// Port of employeeOS _AddColumnCard.
 class _AddColumnCard extends StatelessWidget {
   const _AddColumnCard();
 

@@ -13,6 +13,10 @@ topics:
 screenshots:
   - description: A card lifted over a column, with its ghost and neighbours making room.
     path: doc/screenshots/drag.png
+  - description: A card dragged across columns; the target column counts it before the drop.
+    path: doc/screenshots/cross_column.png
+  - description: Cards grouped into 2 categories according to assignee.
+    path: doc/screenshots/grouped.png
 
 environment:
   sdk: ^3.5.0
